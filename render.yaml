@@ -1,0 +1,18 @@
+# Render Blueprint: one Node web service for the site, portal and admin panel.
+services:
+  - type: web
+    name: tequila-vault
+    runtime: node
+    plan: starter            # change to "free" for testing (it sleeps when idle)
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false

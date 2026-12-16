@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tequila Vault</title>
+<meta name="claude:search" content="Landing page for a private tequila barrel program. Visitors see photos of agave fields, ovens and barrel rooms, read the offer, aging path, costs, protections and FAQ, and open a calculator with sliders for lots, exit price per liter and evaporation to see projected returns. Dark charcoal and warm cream design with gold accents, like a premium spirits or investment site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe6,#14181a);--bg2:light-dark(#ebe4d6,#1b2023);--card:light-dark(#fbf8f2,#20262a);
+--ink:light-dark(#171b1d,#f1ebe0);--mute:light-dark(#5d5a53,#a9a397);--line:light-dark(rgba(23,27,29,.12),rgba(241,235,224,.12));
+--gold:#c49a58;--gold2:light-dark(#8f6a2e,#d8b47a);--night:#15191b;--cream:#f1ebe0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.05;letter-spacing:-.015em}
+body{font-variant-numeric:lining-nums}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+h1{font-size:clamp(44px,6.4vw,84px);line-height:.98}
+h2{font-size:clamp(36px,4.6vw,58px)}
+h3{font-size:19px;line-height:1.25}
+p{margin:0}a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,16px)}
+.kick{font-size:15px;font-weight:600;color:var(--gold2);margin-bottom:14px;display:block}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:38em}
+.btn{appearance:none;border:0;font:inherit;font-weight:600;cursor:pointer;min-height:50px;padding:0 26px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:#15191b}.btn.gold:hover{background:#d4ab6a}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.line:hover{background:rgba(255,255,255,.08)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.sample{font-size:13px;color:var(--mute);margin-top:14px}
+.dark{background:var(--night);color:var(--cream)}
+.dark .lead,.dark .sample{color:rgba(241,235,224,.7)}
+.dark .kick{color:var(--gold)}
+
+nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,box-shadow .3s;color:var(--cream)}
+nav.solid{background:color-mix(in srgb,var(--night) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:72px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.logo svg{flex:none}
+.links{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
+.links a{text-decoration:none;opacity:.78}.links a:hover{opacity:1}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+.acts{display:flex;gap:8px}
+@media(max-width:1000px){.links{display:none}.acts{margin-left:auto}}
+@media(max-width:460px){.acts .line{display:none}.logo{font-size:22px}}
+
+.hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;background:var(--night);color:var(--cream);overflow:hidden;padding:120px max(5vw,16px) clamp(40px,6vw,72px)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,18,19,.92) 0%,rgba(15,18,19,.72) 38%,rgba(15,18,19,.15) 75%),linear-gradient(0deg,rgba(15,18,19,.9) 0%,rgba(15,18,19,0) 45%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .kick{color:var(--gold)}
+.hero h1{max-width:11.5em}
+.hero .lead{color:rgba(241,235,224,.82);margin-top:22px;max-width:30em}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,6vw,72px);border-top:1px solid rgba(241,235,224,.2)}
+.figs div{padding:20px 20px 0 0;font-size:14px;color:rgba(241,235,224,.68)}
+.figs b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,3.4vw,44px);font-weight:500;color:var(--cream);line-height:1.1}
+@media(max-width:720px){.hero::before{background:linear-gradient(0deg,rgba(15,18,19,.95) 0%,rgba(15,18,19,.75) 55%,rgba(15,18,19,.35) 100%)}.figs{grid-template-columns:1fr 1fr}.figs div{padding-bottom:8px}}
+
+.origin .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.mosaic{display:grid;grid-template-columns:1.1fr .9fr 1fr;grid-template-rows:260px 260px;gap:12px;margin-top:48px}
+.ph{position:relative;border-radius:22px;overflow:hidden;margin:0;background:var(--bg2)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.ph:hover img{transform:scale(1.04)}
+.ph figcaption{position:absolute;left:12px;bottom:12px;color:#fff;font-size:14px}
+.ph figcaption b{display:inline-block;background:rgba(21,25,27,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;font-weight:600}
+.m1{grid-row:span 2}.m4{grid-column:2/4}
+@media(max-width:860px){.origin .head{grid-template-columns:1fr}.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}.mosaic .ph{aspect-ratio:1}.m1{grid-row:auto;grid-column:span 2;aspect-ratio:4/3!important}.m4{grid-column:span 2;aspect-ratio:16/10!important}}
+
+.market .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.bars{display:flex;align-items:flex-end;gap:clamp(12px,2vw,24px);height:320px;margin-top:40px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:14px;color:rgba(241,235,224,.62);gap:10px}
+.bars i{display:block;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#e7d2a6,#c49a58)}
+.bars i.f{background:repeating-linear-gradient(135deg,#e7d2a6 0 8px,#d4b57c 8px 16px)}
+.bars b{font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;font-weight:500;color:var(--cream);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 36px}
+.stats div{border-top:1px solid rgba(241,235,224,.2);padding-top:14px;font-size:14px;color:rgba(241,235,224,.65)}
+.stats b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,3vw,42px);font-weight:500;color:var(--cream);line-height:1.1}
+.notes{display:grid;gap:22px}
+.notes h3{color:var(--gold);font-size:17px;margin-bottom:6px}
+.notes p{color:rgba(241,235,224,.78)}
+.src{font-size:13px;color:rgba(241,235,224,.5);margin-top:28px}
+@media(max-width:860px){.market .wrap{grid-template-columns:1fr}.bars{height:240px}}
+@media(max-width:520px){.stats{grid-template-columns:1fr}}
+
+.offer .wrap>.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,80px)}
+.own{display:grid;gap:26px;margin-top:36px}
+.own h3{margin-bottom:6px}.own p{color:var(--mute)}
+.terms{background:var(--card);border-radius:28px;padding:clamp(22px,3vw,36px);box-shadow:0 0 0 1px var(--line);align-self:start}
+.terms div{padding:18px 0;border-bottom:1px solid var(--line)}.terms div:last-child{border:0;padding-bottom:0}.terms div:first-child{padding-top:0}
+.terms small{font-size:14px;color:var(--mute);display:block}
+.terms b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(40px,4vw,54px);font-weight:500;line-height:1.05}
+.batch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(40px,5vw,64px)}
+.batch div{border-radius:22px;background:var(--bg2);padding:22px;font-size:14px;color:var(--mute)}
+.batch b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(32px,3.2vw,44px);font-weight:500;color:var(--ink);line-height:1.1}
+@media(max-width:860px){.offer .wrap>.top{grid-template-columns:1fr}.batch{grid-template-columns:1fr 1fr}}
+
+.aging{position:relative;overflow:hidden}
+.aging>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.aging::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--night) 0%,rgba(21,25,27,.6) 50%,var(--night) 100%)}
+.aging .wrap{position:relative;z-index:2}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:56px}
+.path div{border-top:2px solid rgba(241,235,224,.22);padding-top:20px;position:relative}
+.path div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--night);border:2px solid var(--gold)}
+.path div.hi{border-color:var(--gold)}.path div.hi::before{background:var(--gold)}
+.path small{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:var(--gold);display:block;line-height:1}
+.path h3{margin:12px 0 6px;font-size:20px}
+.path p{color:rgba(241,235,224,.72);font-size:15px}
+.aging .foot{margin-top:44px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(24px,2.6vw,32px);font-style:italic;max-width:30em}
+@media(max-width:860px){.path{grid-template-columns:1fr;gap:0;padding-left:8px}.path div{border-top:0;border-left:2px solid rgba(241,235,224,.22);padding:0 0 28px 24px}.path div.hi{border-color:var(--gold)}.path div::before{top:0;left:-8px}}
+
+.calc .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.presets{display:grid;gap:12px}
+.pre{appearance:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:22px 26px;border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line);transition:transform .25s,box-shadow .25s}
+.pre:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--gold),0 16px 30px -18px rgba(0,0,0,.35)}
+.pre span{font-size:15px;color:var(--mute)}
+.pre b{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,3vw,38px);font-weight:500;line-height:1.1}
+.pre em{grid-row:span 2;font-style:normal;text-align:right;font-weight:600;color:var(--gold2);font-size:clamp(17px,1.8vw,22px)}
+.pre em small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.fine{font-size:13px;color:var(--mute);margin-top:18px;max-width:42em}
+@media(max-width:860px){.calc .wrap{grid-template-columns:1fr}}
+
+.cost .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.crow span{color:var(--mute);text-align:right}
+.crow i{grid-column:span 2;display:block;height:8px;border-radius:8px;background:var(--bg2);overflow:hidden}
+.crow i b{display:block;height:100%;background:var(--gold);border-radius:8px;min-width:4px}
+.crow.tot{border:0;font-weight:700;font-size:18px}
+.crow.tot span{color:var(--ink)}
+.cost .ph{aspect-ratio:4/5}
+@media(max-width:860px){.cost .wrap{grid-template-columns:1fr}.cost .ph{aspect-ratio:4/3}}
+
+.protect .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:stretch}
+.protect .ph{min-height:420px}
+.prot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px}
+.prot div{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 0 0 1px var(--line)}
+.prot svg{width:26px;height:26px;stroke:var(--gold2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.prot p{color:var(--mute);font-size:15px;margin-top:6px}
+@media(max-width:860px){.protect .wrap{grid-template-columns:1fr}.protect .ph{min-height:0;aspect-ratio:16/10;order:2}}
+@media(max-width:520px){.prot{grid-template-columns:1fr}}
+
+.portal .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center}
+.list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315191b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:2px}
+.app{background:var(--card);border-radius:28px;box-shadow:0 0 0 1px var(--line),0 40px 70px -40px rgba(0,0,0,.4);padding:clamp(18px,2.5vw,28px)}
+.app .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.app .top small{color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.kpis div{background:var(--bg2);border-radius:16px;padding:14px}
+.kpis small{color:var(--mute);font-size:13px}.kpis b{display:block;font-size:clamp(17px,1.8vw,22px);letter-spacing:-.01em}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 2px;border-top:1px solid var(--line);font-size:15px}
+.row small{display:block;color:var(--mute);font-size:13px}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bg2);white-space:nowrap}
+.tag.ok{background:light-dark(#e5efe3,#1d3328);color:light-dark(#2f6a3a,#8fd3a0)}
+@media(max-width:860px){.portal .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.kpis{grid-template-columns:1fr 1fr}.kpis div:last-child{grid-column:span 2}.row{grid-template-columns:minmax(0,1fr) auto}.row .mid{display:none}}
+
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,5vw,80px)}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;font-weight:600;font-size:18px;min-height:60px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;font-weight:300;color:var(--gold2);transition:transform .25s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 20px;max-width:46em}
+@media(max-width:860px){.faq .wrap{grid-template-columns:1fr}}
+
+.invite{position:relative;overflow:hidden;background:var(--night);color:var(--cream);padding-inline:max(5vw,16px)}
+.invite>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.invite::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,18,19,.94) 0%,rgba(15,18,19,.82) 45%,rgba(15,18,19,.25) 100%)}
+.invite .wrap{position:relative;z-index:2;padding-block:clamp(72px,10vw,140px)}
+.invite .in{max-width:620px}
+.invite .lead{color:rgba(241,235,224,.82);margin-top:18px}
+.ifigs{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:36px}
+.ifigs div{border-top:1px solid rgba(241,235,224,.22);padding:14px 0 18px;font-size:14px;color:rgba(241,235,224,.68)}
+.ifigs b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(32px,3.4vw,44px);font-weight:500;color:var(--cream);line-height:1.1}
+.founder{margin-top:28px;font-size:15px;color:rgba(241,235,224,.8)}
+.founder a{color:var(--gold);overflow-wrap:anywhere}
+@media(max-width:720px){.invite::before{background:rgba(15,18,19,.84)}}
+
+footer{background:var(--night);color:rgba(241,235,224,.6);padding:40px max(5vw,16px) 48px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;border-top:1px solid rgba(241,235,224,.12);padding-top:32px}
+footer .logo{color:var(--cream)}
+footer .legal{max-width:56em;margin-top:12px;font-size:13px}
+
+dialog{border:0;padding:0;border-radius:28px;background:var(--card);color:var(--ink);width:min(960px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(10,12,13,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+dialog[open]{animation:pop .4s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 26px 0}
+.mhead h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;font-weight:500}
+.x{appearance:none;border:0;background:var(--bg2);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}
+.mbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;padding:18px 26px 22px}
+@media(max-width:780px){.mbody{grid-template-columns:1fr}dialog{border-radius:24px}}
+.ctl{margin-top:20px}.ctl:first-child{margin-top:4px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:500;color:var(--mute);font-size:15px}
+.ctl output{font-size:22px;font-weight:700;color:var(--ink);white-space:nowrap}
+.ctl .hint{font-size:13px;color:var(--mute);margin-top:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:2px 0 0;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--p),var(--bg2) var(--p))}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--p),var(--bg2) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--gold);margin-top:-10px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--gold);box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.fixed{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:20px;padding:14px 16px;border-radius:16px;background:var(--bg2);font-size:15px;color:var(--mute)}
+.fixed b{color:var(--ink)}
+.res{background:var(--night);color:var(--cream);border-radius:24px;padding:24px;display:flex;flex-direction:column}
+.res small{color:rgba(241,235,224,.65);font-size:14px}
+.res .val{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(48px,7vw,66px);font-weight:500;line-height:1;margin:8px 0}
+.res .gain{color:var(--gold);font-weight:600}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;margin:24px 0 6px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:12px;color:rgba(241,235,224,.6);text-align:center;line-height:1.2}
+.chart i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#e9d6ad,#c49a58);transition:height .35s cubic-bezier(.22,1,.36,1)}
+.chart div:first-child i{background:#e9e3d6}
+.chart em{font-style:normal;color:var(--cream);font-weight:600;font-size:12.5px}
+.scn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.scn div{background:rgba(255,255,255,.07);border-radius:14px;padding:10px 12px;font-size:13px;color:rgba(241,235,224,.7)}
+.scn b{display:block;font-size:16px;color:var(--cream)}
+.disc{font-size:13px;color:var(--mute);padding:0 26px 24px}
+.form{padding:10px 26px 28px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.form label[hidden]{display:none}
+.form input{font:inherit;font-size:16px;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
+.form input:focus{outline:none;border-color:var(--gold)}
+.form .note{font-size:14px;color:var(--mute)}
+.done{display:none;padding:0 26px 28px;color:var(--mute)}
+#dlgAuth{width:min(480px,calc(100% - 24px))}
+
+[data-r]{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+[data-r].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}[data-r]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Tequila Vault home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="#c49a58" stroke-width="1.5"/><path d="M16 7c1.8 3.6 1.8 7.4 0 11-1.8-3.6-1.8-7.4 0-11zM16 18c-2.8-2-6.4-2.2-9-.4 2.8 2 6.2 2.2 9 .4zm0 0c2.8-2 6.4-2.2 9-.4-2.8 2-6.2 2.2-9 .4z" fill="#c49a58"/><path d="M10 22.5h12" stroke="#c49a58" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Tequila Vault
+    </a>
+    <div class="links">
+      <a href="#offer">The offer</a>
+      <a href="#aging">Aging</a>
+      <a href="#calc">Calculator</a>
+      <a href="#protect">Protections</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="acts">
+      <button class="btn line" data-open="in">Investor login</button>
+      <button class="btn gold" data-open="up">Request access</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="img/glow.jpg" alt="Rows of oak tequila barrels lit with warm light in an aging room">
+  <div class="wrap">
+    <span class="kick">An exclusive invitation from House of Brands, LLC</span>
+    <h1>A tangible, fully insured liquid asset that gains value with time.</h1>
+    <p class="lead">Own numbered barrels of 100% agave blanco tequila, aging in oak at a CRT-registered warehouse. Bought as blanco, sold as extra añejo at month 48.</p>
+    <div class="cta">
+      <button class="btn gold" data-calc="1">Run the numbers</button>
+      <button class="btn line" data-open="up">Schedule a call</button>
+    </div>
+    <div class="figs">
+      <div><b>$4,000</b>Per 200 L barrel, all-in</div>
+      <div><b>48 months</b>Aged a full four years</div>
+      <div><b>$40–45/L</b>Projected exit price</div>
+      <div><b>1.63–1.83×</b>Projected at month 48</div>
+    </div>
+  </div>
+</header>
+
+<section class="band origin" id="origin">
+  <div class="wrap">
+    <div class="head" data-r>
+      <div><span class="kick">From field to oak</span><h2>Every barrel starts in the agave field.</h2></div>
+      <p class="lead">Blue agave is harvested by hand, the piñas are cooked in our hornos, and the distilled blanco is filled into oak, where your barrel begins to age.</p>
+    </div>
+    <div class="mosaic">
+      <figure class="ph m1" data-r><img src="img/field.jpg" alt="Harvested agave piñas lying in rows in a red-soil agave field under a blue sky" loading="lazy"><figcaption><b>Harvest</b></figcaption></figure>
+      <figure class="ph m2" data-r><img src="img/pinas.jpg" alt="A pile of trimmed agave piñas outside a stone oven door" loading="lazy"><figcaption><b>Piñas</b></figcaption></figure>
+      <figure class="ph m3" data-r><img src="img/stack.jpg" alt="Oak barrels stacked high against a brick wall in the aging room" loading="lazy"><figcaption><b>Barrel room</b></figcaption></figure>
+      <figure class="ph m4" data-r><img src="img/horno.jpg" alt="Workers loading agave piñas into the distillery's hornos" loading="lazy" style="object-position:center 30%"><figcaption><b>Hornos</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band dark market" id="market">
+  <div class="wrap">
+    <div data-r>
+      <span class="kick">Where tequila in the US is growing</span>
+      <h2>Drinkers are trading up, and premium tequila is winning.</h2>
+      <div class="bars" role="img" aria-label="Ultra-premium share of US tequila volume: 6% in 2019, 17% in 2025, 21% forecast for 2030">
+        <div><b>6%</b><i style="height:24%"></i>2019</div>
+        <div><b>17%</b><i style="height:68%"></i>2025</div>
+        <div><b>21%</b><i class="f" style="height:84%"></i>2030 forecast</div>
+      </div>
+      <p class="src" style="margin-top:14px">Ultra-premium share of US tequila volume.</p>
+    </div>
+    <div data-r>
+      <div class="stats">
+        <div><b>32.1M</b>9 L cases sold in the US, 2025</div>
+        <div><b>408M L</b>Exported in 2025, up 1.2%</div>
+        <div><b>+1,400%</b>US super-premium volume growth since 2003</div>
+      </div>
+      <div class="notes">
+        <div><h3>What's working</h3><p>Ultra-premium nearly tripled its share of US volume from 2019 to 2025, and IWSR expects it to keep gaining through 2030.</p></div>
+        <div><h3>What to watch</h3><p>Overall growth has slowed. US volume was flat in 2024–25, IWSR forecasts about 2% a year globally to 2030, and an agave surplus has pushed blanco costs down.</p></div>
+        <div><h3>Why aged tequila is different</h3><p>A surplus makes blanco cheaper, not older. Extra añejo needs at least three years in oak, so what buyers want in 2030 has to be in barrels today.</p></div>
+      </div>
+      <p class="src">Sources: DISCUS 2025 Tequila/Mezcal fact sheet; Consejo Regulador del Tequila 2025 exports; IWSR, July 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band offer" id="offer">
+  <div class="wrap">
+    <div class="top">
+      <div data-r>
+        <span class="kick">The offer</span>
+        <h2>One barrel, from fill to extra añejo.</h2>
+        <div class="own">
+          <div><h3>What you own</h3><p>Numbered barrels of 100% agave blanco tequila, aging in oak at a CRT-registered warehouse. The liquid is yours, titled and insured.</p></div>
+          <div><h3>Why it gains value</h3><p>You buy it as blanco and sell it as extra añejo. That category needs at least three years in a barrel, so supply can't be rushed.</p></div>
+          <div><h3>Who buys it</h3><p>Brands that need aged tequila but can't wait years to make it, including our own brand projects. You sell at month 48.</p></div>
+        </div>
+      </div>
+      <div class="terms" data-r>
+        <div><small>Entry</small><b>$4,000</b><small>Per 200 L barrel, all-in ($20/L)</small></div>
+        <div><small>Hold</small><b>48 months</b><small>Extra añejo, aged a full four years</small></div>
+        <div><small>Exit</small><b>$40–45/L</b><small>At month 48, on liters remaining</small></div>
+      </div>
+    </div>
+    <div class="batch" data-r>
+      <div><b>120,000 L</b>Total blanco in this batch</div>
+      <div><b>600 barrels</b>At 200 L each</div>
+      <div><b>30 lots</b>Of 20 barrels each</div>
+      <div><b>$2.4M</b>Total batch, all-in</div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark aging" id="aging">
+  <img src="img/aisle.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div data-r><span class="kick">The aging path</span><h2>Four categories, one barrel.</h2></div>
+    <div class="path" id="path" data-r></div>
+    <p class="foot" data-r>The investor owns the barrel through every stage, and value builds with each year in oak.</p>
+  </div>
+</section>
+
+<section class="band calc" id="calc">
+  <div class="wrap">
+    <div data-r>
+      <span class="kick">Projected returns</span>
+      <h2>$80,000 grows to $130,000–$147,000.</h2>
+      <p class="lead" style="margin-top:18px">That's one 20-barrel lot at month 48, after the angel's share. About 5% evaporates each year, so a 200 L barrel holds about 163 L at exit. Open the calculator to try your own number of lots and exit price.</p>
+      <div class="cta"><button class="btn ink" data-calc="">Open the calculator</button></div>
+      <p class="fine">Projections, not guarantees. Actual exit prices can be higher or lower, and you could lose money.</p>
+    </div>
+    <div class="presets" id="presets" data-r></div>
+  </div>
+</section>
+
+<section class="band cost" id="cost">
+  <div class="wrap">
+    <div data-r>
+      <span class="kick">Cost breakdown</span>
+      <h2>What $4,000 per barrel buys.</h2>
+      <p class="lead" style="margin-top:16px">One all-in price covers the tequila, the barrel, logistics, CRT fees and insurance. Per 20-barrel lot, that's $80,000.</p>
+      <div id="costs" style="margin-top:28px"></div>
+    </div>
+    <figure class="ph" data-r><img src="img/stack.jpg" alt="Wall of stacked oak barrels with new barrels resting in front" loading="lazy" style="object-position:30% center"></figure>
+  </div>
+</section>
+
+<section class="band protect" id="protect" style="background:var(--bg2)">
+  <div class="wrap">
+    <figure class="ph" data-r><img src="img/aisle.jpg" alt="An aisle between numbered oak barrels in a warehouse" loading="lazy"></figure>
+    <div data-r>
+      <span class="kick">Investor protections</span>
+      <h2>What you own, and how it is protected.</h2>
+      <div class="prot" id="prot"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band portal" id="portal">
+  <div class="wrap">
+    <div data-r>
+      <span class="kick">The investor portal</span>
+      <h2>Your barrels, in one private place.</h2>
+      <p class="lead" style="margin-top:16px">Approved investors get a personal login. Our team grants and manages access.</p>
+      <ul class="list">
+        <li>Every numbered barrel you own, its fill date and current stage</li>
+        <li>Payment history for each wire or ACH transfer</li>
+        <li>Receipts, bills of sale and quarterly gauging reports with photos</li>
+      </ul>
+      <div class="cta"><button class="btn ink" data-open="in">Investor login</button></div>
+    </div>
+    <div class="app" data-r aria-label="Preview of the investor portal">
+      <div class="top"><div><small>Welcome back</small><h3 style="font-size:22px">Your portfolio</h3></div><span class="tag ok">Approved</span></div>
+      <div class="kpis">
+        <div><small>Barrels</small><b>20</b></div>
+        <div><small>Paid in</small><b>$80,000</b></div>
+        <div><small>Projected exit</small><b>$130K–$147K</b></div>
+      </div>
+      <div id="rows"></div>
+      <p class="sample">Sample portal data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <div data-r><span class="kick">Investor Q&amp;A</span><h2>Frequently asked questions.</h2></div>
+    <div id="faqs" data-r></div>
+  </div>
+</section>
+
+<section class="invite" id="invite">
+  <img src="img/field.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="in" data-r>
+      <span class="kick">An invitation</span>
+      <h2>Let's put your name on a barrel.</h2>
+      <p class="lead">Twenty-barrel lots of 100% agave blanco, aged with us for four years and sold as extra añejo at month 48.</p>
+      <div class="ifigs">
+        <div><b>$80,000</b>Minimum 20-barrel lot, $20/L all-in</div>
+        <div><b>30 lots</b>Available in this 120,000 L batch</div>
+        <div><b>1.63–1.83×</b>Your money back at month 48</div>
+        <div><b>13.0–16.4%</b>A year at month 48 ($40–45/L)</div>
+      </div>
+      <div class="cta"><button class="btn gold" data-open="up">Schedule a phone or video call</button></div>
+      <p class="founder">Abraham Uribe, Founder · <a href="mailto:abraham@tequilavaultmember.com">abraham@tequilavaultmember.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top">Tequila Vault</a>
+      <p class="legal">A private barrel program of House of Brands, LLC. Projected returns are illustrations based on an exit price of $40–45 per liter and about 5% evaporation a year. They are not guarantees; actual results may be higher or lower, including a loss. There is no early exit. This site does not process payments; all payments are made by wire or ACH directly with House of Brands, LLC.</p>
+    </div>
+    <div>© 2026 House of Brands, LLC</div>
+  </div>
+</footer>
+
+<dialog id="dlgCalc" aria-labelledby="calcT">
+  <div class="mhead"><h3 id="calcT">Barrel return calculator</h3><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="mbody">
+    <div>
+      <div class="ctl">
+        <label for="lots">20-barrel lots <output id="oLots"></output></label>
+        <input type="range" id="lots" min="1" max="30" step="1">
+        <div class="hint" id="hLots"></div>
+      </div>
+      <div class="ctl">
+        <label for="px">Exit price per liter <output id="oPx"></output></label>
+        <input type="range" id="px" min="30" max="55" step="0.5">
+        <div class="hint">Projected range is $40–45/L at month 48.</div>
+      </div>
+      <div class="ctl">
+        <label for="ev">Evaporation per year <output id="oEv"></output></label>
+        <input type="range" id="ev" min="3" max="8" step="0.5">
+        <div class="hint">The angel's share. Projections assume about 5%.</div>
+      </div>
+      <div class="fixed"><span>Hold period</span><b>48 months, no early exit</b></div>
+    </div>
+    <div class="res" aria-live="polite">
+      <small id="rLbl"></small>
+      <div class="val" id="rVal"></div>
+      <div><span class="gain" id="rGain"></span></div>
+      <div class="chart" id="chart"></div>
+      <div class="scn" id="scn"></div>
+    </div>
+  </div>
+  <p class="disc">Projections, not guarantees. Based on $4,000 per 200 L barrel all-in ($20/L) and one sale at month 48 on the liters left after evaporation.</p>
+</dialog>
+
+
+<script>
+{
+let BARREL_L=200,PRICE_L=20,PER_LOT=20,HOLD=4,LOTS=30;
+const $=s=>document.querySelector(s);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const k=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':'$'+Math.round(n/1000)+'K';
+const left=(ev,y)=>BARREL_L*Math.pow(1-ev/100,y);
+const exitVal=(lots,px,ev)=>lots*PER_LOT*left(ev,HOLD)*px;
+const cost=lots=>lots*PER_LOT*BARREL_L*PRICE_L;
+
+const path=[['0','Blanco','Filled into oak. Investor takes title.'],['2','Reposado','2 to 12 months in oak.'],['12','Añejo','1 to 3 years in oak.'],['36','Extra añejo','Qualifies as extra añejo. Aging continues.'],['48','Extended aging','Exit. An older, more rare expression.']];
+$('#path').innerHTML=path.map((p,i)=>`<div class="${i>2?'hi':''}"><small>Month ${p[0]}</small><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join('');
+
+const presets=()=>$('#presets').innerHTML=[1,2,5].map(l=>`<button class="pre" data-calc="${l}"><span>${l} lot${l>1?'s':''} · ${l*PER_LOT} barrels</span><em>${k(exitVal(l,40,5))}–${k(exitVal(l,45,5))}<small>projected at month ${HOLD*12}</small></em><b>${usd(cost(l))}</b></button>`).join('');
+presets();
+
+const costs=[['Tequila production (200 L blanco)',3600],['Logistics',180],['Barrel',160],['CRT fees',27],['Insurance',23],['Barrel refurbishing',10]];
+$('#costs').innerHTML=costs.map(c=>`<div class="crow"><div>${c[0]}</div><span>${usd(c[1])} · ${(c[1]/40).toFixed(1)}%</span><i><b style="width:${c[1]/40}%"></b></i></div>`).join('')+`<div class="crow tot"><div>Total entry cost</div><span>$4,000 per barrel · $20.00/L</span></div>`;
+
+const ic={title:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',custody:'<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>',ins:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',rep:'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>',exit:'<path d="M4 12h14M13 6l6 6-6 6"/>',seg:'<rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/>'};
+const prot=[['title','Title','Bill of sale for each numbered barrel. The investor owns the liquid inside the barrel.'],['custody','Custody','CRT-registered warehouse, with aging records from the fill date.'],['ins','Insurance','Covers fire, natural disasters, theft and other risks. Your investment is protected from day one.'],['rep','Reporting','Gauging and photos every quarter. Lab analysis before any sale.'],['exit','Exit support','B2B bulk placement, brand brokering, and CRT assaying and title transfer.'],['seg','Segregation','Investor barrels held apart from distillery inventory.']];
+$('#prot').innerHTML=prot.map(p=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${ic[p[0]]}</svg><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join('');
+
+const rows=[['Lot 07 · barrels 121–140','Añejo · month 14','Filled Oct 2025','<span class="tag">20 barrels</span>'],['Wire received','Receipt uploaded','Oct 3, 2025','<span class="tag ok">$80,000</span>'],['Bill of sale','20 numbered barrels','Oct 6, 2025','<span class="tag">PDF</span>'],['Quarterly report','Gauging and photos','Oct 1, 2026','<span class="tag">New</span>']];
+$('#rows').innerHTML=rows.map(r=>`<div class="row"><div>${r[0]}<small>${r[1]}</small></div><div class="mid"><small>${r[2]}</small></div>${r[3]}</div>`).join('');
+
+const faqs=[
+['What is the minimum investment?','One 20-barrel lot: $80,000 all-in, or $4,000 per 200 L barrel ($20/L). This batch has 30 lots.'],
+['What do I actually own?','Numbered barrels of 100% agave blanco, with a bill of sale for each. You own the tequila itself, not shares in a company.'],
+['How does the tequila gain value?','Time in oak moves it from blanco to añejo to extra añejo, which needs at least three years. Aged supply can\'t be rushed.'],
+['Is my investment insured?','Yes. Your barrels are insured against fire, natural disasters and theft from the day they\'re filled. The cost is in your entry price.'],
+['How do I know my barrels are there?','They sit in a CRT-registered warehouse, kept apart from distillery stock. You get gauging and photos every quarter, and you\'re welcome to visit us.'],
+['What return can I expect?','At $40–45/L at month 48, a lot is projected at $130K–$147K: 1.63–1.83×, or 13.0–16.4% a year. Projections, not guarantees.'],
+['What about evaporation?','About 5% evaporates each year, leaving roughly 163 L per barrel at month 48. Every projection already accounts for it.'],
+['How and when do I exit?','One sale at month 48. We place your tequila with our brands and bulk buyers and handle CRT assaying and title transfer. There is no early exit.'],
+['How do I pay?','By wire transfer or ACH, directly with House of Brands, LLC. This site never takes card or online payments. Once funds arrive, we record the payment and upload your receipt to your portal.']];
+$('#faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+const st={lots:1,px:42.5,ev:5};
+const lots=$('#lots'),px=$('#px'),ev=$('#ev');
+const fill=el=>el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');
+const pl=p=>'$'+(p%1?p.toFixed(2):p)+'/L';
+function draw(){
+  lots.value=st.lots;px.value=st.px;ev.value=st.ev;[lots,px,ev].forEach(fill);
+  const c=cost(st.lots),v=exitVal(st.lots,st.px,st.ev),m=v/c,a=Math.pow(m,1/HOLD)-1;
+  $('#oLots').textContent=st.lots;
+  $('#hLots').textContent=`${st.lots*PER_LOT} barrels · ${usd(c)} invested`;
+  $('#oPx').textContent=pl(st.px);
+  $('#oEv').textContent=st.ev+'%';
+  $('#rLbl').textContent=`Projected value of ${st.lots*PER_LOT} barrels at month 48`;
+  $('#rVal').textContent=usd(v);
+  $('#rGain').textContent=`${m.toFixed(2)}× · ${(a*100).toFixed(1)}% a year · ${v>=c?'+':'−'}${usd(Math.abs(v-c))}`;
+  $('#chart').innerHTML=[0,1,2,3,4].map(y=>{const l=left(st.ev,y);return `<div><em>${Math.round(l)} L</em><i style="height:${l/BARREL_L*100}%"></i>${y?'Year '+y:'Fill'}</div>`}).join('');
+  $('#scn').innerHTML=[40,42.5,45].map(p=>`<div>At ${pl(p)}<b>${usd(exitVal(st.lots,p,st.ev))}</b></div>`).join('');
+}
+lots.oninput=()=>{st.lots=+lots.value;draw()};px.oninput=()=>{st.px=+px.value;draw()};ev.oninput=()=>{st.ev=+ev.value;draw()};
+
+const dCalc=$('#dlgCalc');
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-calc]');
+  if(c){if(c.dataset.calc)st.lots=+c.dataset.calc;draw();dCalc.showModal();return}
+  const o=e.target.closest('[data-open]');
+  if(o){location.href=o.dataset.open==='in'?'/login':'/signup';return}
+  if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
+});
+dCalc.addEventListener('click',e=>{if(e.target===dCalc)dCalc.close()});
+
+const nav=$('#nav');
+const onScroll=()=>nav.classList.toggle('solid',window.scrollY>40);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const els=document.querySelectorAll('[data-r]');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  els.forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+  setTimeout(()=>els.forEach(el=>el.classList.add('in')),1500);
+}else els.forEach(el=>el.classList.add('in'));
+draw();
+/* program numbers are set by the admin; the page falls back to the defaults above */
+fetch('/api/settings').then(r=>r.ok?r.json():null).then(x=>{
+  if(!x||!x.price_per_liter)return;
+  BARREL_L=+x.liters_per_barrel;PRICE_L=+x.price_per_liter;PER_LOT=+x.barrels_per_lot;HOLD=+x.hold_months/12;LOTS=+x.lots_available;
+  lots.max=Math.max(1,LOTS);presets();draw();
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
