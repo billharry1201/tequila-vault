@@ -144,3 +144,11 @@ create policy "documents: admin writes" on storage.objects
 -- After the owner signs up on the site, run (with their email):
 --   update public.profiles set role = 'admin', status = 'approved', status_changed_at = now()
 --   where email = 'owner@example.com';
+
+-- ---------- API role grants (new Supabase projects no longer grant these by default) ----------
+grant usage on schema public to anon, authenticated;
+grant select on public.settings to anon;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on all functions in schema public to anon, authenticated;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;

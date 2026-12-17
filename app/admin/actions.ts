@@ -99,3 +99,17 @@ export async function saveSettings(f: FormData) {
   if (error) throw new Error(error.message)
   revalidatePath('/admin/settings'); revalidatePath('/portal')
 }
+
+export async function setMessageHandled(f: FormData) {
+  const { sb } = await requireAdmin()
+  const { error } = await sb.from('contact_messages').update({ handled: str(f, 'handled') === 'true' }).eq('id', str(f, 'id')!)
+  if (error) throw new Error(error.message)
+  revalidatePath('/admin/messages')
+}
+
+export async function deleteMessage(f: FormData) {
+  const { sb } = await requireAdmin()
+  const { error } = await sb.from('contact_messages').delete().eq('id', str(f, 'id')!)
+  if (error) throw new Error(error.message)
+  revalidatePath('/admin/messages')
+}

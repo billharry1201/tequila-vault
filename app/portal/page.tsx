@@ -20,7 +20,7 @@ export default async function Portal() {
           <p className="muted">{pending
             ? 'Our team reviews every new investor. We will reach out to schedule a phone or video call, and your portal opens once your account is approved.'
             : 'Please contact our team if you think this is a mistake.'}</p>
-          <p className="small muted" style={{ marginTop: 18 }}>Abraham Uribe, Founder · abraham@tequilavaultmember.com</p>
+          <p className="small muted" style={{ marginTop: 18 }}>Questions? Email <a href="mailto:info@tequilavaultmember.com">info@tequilavaultmember.com</a></p>
         </div>
       </Shell>
     )
