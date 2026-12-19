@@ -46,7 +46,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
 
       <nav className="tabs" aria-label="Filter by status">
         {TABS.map(([k, label]) => (
-          <a key={k} href={`/admin?status=${k}`} {...(status === k ? { 'aria-current': 'page' as const } : {})}>{label} · {count(k)}</a>
+          <a key={k} href={`/admin?status=${k}`} {...(status === k ? { 'aria-current': 'page' as const } : {})}>{k === 'pending' ? <><span className="long">{label}</span><span className="short">Pending</span></> : label} · {count(k)}</a>
         ))}
       </nav>
 

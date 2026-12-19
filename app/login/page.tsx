@@ -1,5 +1,6 @@
 import { Logo } from '../components/Logo'
 import { AuthForm } from '../components/AuthForm'
+import { Footer } from '../components/Footer'
 
 export const metadata = { title: 'Investor login' }
 
@@ -14,6 +15,7 @@ export default function Login() {
         <p className="small muted" style={{ marginTop: 20 }}>New here? <a href="/signup">Request access</a></p>
       </div>
       <div className="pic" />
+      <div className="authfoot"><Footer /></div>
     </div>
   )
 }

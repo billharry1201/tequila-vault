@@ -186,25 +186,41 @@ details p{color:var(--mute);padding:0 0 20px;max-width:46em}
 .ifigs b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(32px,3.4vw,44px);font-weight:500;color:var(--cream);line-height:1.1}
 .founder{margin-top:28px;font-size:15px;color:rgba(241,235,224,.8)}
 .founder a{color:var(--gold);overflow-wrap:anywhere}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:start}
-.contact .lead{margin-top:18px}
-.contact .mail{margin-top:22px;font-size:15px;color:var(--mute)}.contact .mail a{color:var(--gold2);font-weight:600;overflow-wrap:anywhere}
-.cform{background:var(--card);border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:clamp(20px,3vw,34px);display:grid;gap:16px;grid-template-columns:1fr 1fr}
-.cform label{display:grid;gap:6px;font-weight:500;font-size:15px}
-.cform .full{grid-column:1/-1}
-.cform input,.cform textarea{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;width:100%;box-sizing:border-box}
-.cform textarea{min-height:140px;resize:vertical}
-.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--gold)}
-.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.cform .msg{font-size:15px;margin:0}.cform .msg.ok{color:var(--gold2);font-weight:600}.cform .msg.err{color:#b4472f}
-@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
-@media(max-width:560px){.cform{grid-template-columns:1fr}}
+/* sample portal preview: arrow notes beside the card */
+.app{position:relative;--pad:clamp(18px,2.5vw,28px)}
+.sample-tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b4472f;border:1.5px solid #b4472f;border-radius:999px;padding:3px 10px}
+.app .top .tags{display:flex;gap:8px;align-items:center}
+.app .sample{color:#b4472f;font-weight:600;font-size:14px;margin-top:14px}
+.kwrap,.app .row{position:relative}
+.note{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;color:var(--ink);font-size:14px;line-height:1.35;margin:2px 0 4px}
+.note svg{flex:none;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.note .lead{display:none;flex:none;position:relative;height:2px;background:var(--gold);width:calc(var(--pad) + 30px)}
+.note .lead::before{content:"";position:absolute;left:-3px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--gold);transform:translateY(-50%)}
+.note .up{width:12px;height:18px;margin:0 4px 0 2px}
+.note b{display:block;font-weight:700;color:var(--gold2);font-size:13px;letter-spacing:.02em}
+.note span{display:block}
+.kwrap>.note{margin:-6px 0 12px}
+@media(min-width:1201px){
+  .portal .wrap{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+  .preview{padding-right:250px}
+  .note{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);width:calc(232px + var(--pad) + 40px);margin:0;align-items:center}
+  .kwrap>.note{left:calc(100% + 8px);margin:0}
+  .note .lead{display:block}.note .up{display:none}
+}
+@media(max-width:480px){.app .top .tags{flex-wrap:wrap}}
 @media(max-width:720px){.invite::before{background:rgba(15,18,19,.84)}}
+@media(max-width:600px){.invite h2{white-space:nowrap;font-size:min(36px,calc((100vw - 34px)/12.6))}}
 
 footer{background:var(--night);color:rgba(241,235,224,.6);padding:40px max(5vw,16px) 48px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;border-top:1px solid rgba(241,235,224,.12);padding-top:32px}
 footer .logo{color:var(--cream)}
 footer .legal{max-width:56em;margin-top:12px;font-size:13px}
+footer .fnav{border-top:0;padding-top:20px;align-items:center;font-size:13px}
+footer .fnav .flinks{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px}
+footer .fnav a{color:var(--cream);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+footer .fnav a:hover{text-decoration:underline;text-underline-offset:3px}
+footer .fnav p{max-width:46em}
+footer .fnav p a{display:inline;min-height:0;text-decoration:underline;text-underline-offset:3px}
 
 dialog{border:0;padding:0;border-radius:28px;background:var(--card);color:var(--ink);width:min(960px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
 dialog::backdrop{background:rgba(10,12,13,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
@@ -267,7 +283,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
       <a href="#calc">Calculator</a>
       <a href="#protect">Protections</a>
       <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
+      <a href="mailto:info@tequilavaultmember.com">Contact</a>
     </div>
     <div class="acts">
       <button class="btn line" data-open="in">Investor login</button>
@@ -284,7 +300,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     <p class="lead">Own numbered barrels of 100% agave blanco tequila, aging in oak at a CRT-registered warehouse. Bought as blanco, sold as extra añejo at month 48.</p>
     <div class="cta">
       <button class="btn gold" data-calc="1">Run the numbers</button>
-      <a class="btn line" href="#contact">Contact us</a>
+      <a class="btn line" href="mailto:info@tequilavaultmember.com">Contact us</a>
     </div>
     <div class="figs">
       <div><b>$4,000</b>Per 200 L barrel, all-in</div>
@@ -423,15 +439,20 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
       </ul>
       <div class="cta"><button class="btn ink" data-open="in">Investor login</button></div>
     </div>
-    <div class="app" data-r aria-label="Preview of the investor portal">
-      <div class="top"><div><small>Welcome back</small><h3 style="font-size:22px">Your portfolio</h3></div><span class="tag ok">Approved</span></div>
+    <div class="preview" data-r>
+    <div class="app" aria-label="Sample preview of the investor portal">
+      <div class="top"><div><small>Welcome back</small><h3 style="font-size:22px">Your portfolio</h3></div><div class="tags"><span class="sample-tag">Sample</span><span class="tag ok">Approved</span></div></div>
+      <div class="kwrap">
       <div class="kpis">
         <div><small>Barrels</small><b>20</b></div>
         <div><small>Paid in</small><b>$80,000</b></div>
         <div><small>Projected exit</small><b>$130K–$147K</b></div>
       </div>
+      <div class="note" id="note-k"></div>
+      </div>
       <div id="rows"></div>
-      <p class="sample">Sample portal data.</p>
+      <p class="sample">This is a sample. Numbers are for illustration only.</p>
+    </div>
     </div>
   </div>
 </section>
@@ -440,26 +461,6 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <div class="wrap">
     <div data-r><span class="kick">Investor Q&amp;A</span><h2>Frequently asked questions.</h2></div>
     <div id="faqs" data-r></div>
-  </div>
-</section>
-
-<section class="band contact" id="contact">
-  <div class="wrap">
-    <div data-r>
-      <span class="kick">Contact us</span>
-      <h2>Questions? We're happy to talk.</h2>
-      <p class="lead">Send us a note about the program, a visit, or anything else. Our team will get back to you, usually within one business day.</p>
-      <p class="mail">Prefer email? <a href="mailto:info@tequilavaultmember.com">info@tequilavaultmember.com</a></p>
-    </div>
-    <form class="cform" id="cform" data-r novalidate>
-      <label>Name<input name="name" autocomplete="name" required maxlength="200"></label>
-      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="320"></label>
-      <label class="full">Phone <span style="font-weight:400;color:var(--mute)">(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="50"></label>
-      <label class="full">Message<textarea name="message" required maxlength="5000"></textarea></label>
-      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <div class="full"><button class="btn gold" type="submit">Send message</button></div>
-      <p class="msg full" id="cmsg" role="status" aria-live="polite"></p>
-    </form>
   </div>
 </section>
 
@@ -476,7 +477,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
         <div><b>1.63–1.83×</b>Your money back at month 48</div>
         <div><b>13.0–16.4%</b>A year at month 48 ($40–45/L)</div>
       </div>
-      <div class="cta"><a class="btn gold" href="#contact">Contact us</a></div>
+      <div class="cta"><a class="btn gold" href="mailto:info@tequilavaultmember.com">Contact us</a></div>
       <p class="founder">Questions? Email <a href="mailto:info@tequilavaultmember.com">info@tequilavaultmember.com</a></p>
     </div>
   </div>
@@ -489,6 +490,14 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
       <p class="legal">A private barrel program of House of Brands, LLC. Projected returns are illustrations based on an exit price of $40–45 per liter and about 5% evaporation a year. They are not guarantees; actual results may be higher or lower, including a loss. There is no early exit. This site does not process payments; all payments are made by wire or ACH directly with House of Brands, LLC.</p>
     </div>
     <div>© 2026 House of Brands, LLC</div>
+  </div>
+  <div class="wrap fnav">
+    <div class="flinks" role="navigation" aria-label="Legal">
+      <a href="/terms">Terms of Use</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="mailto:info@tequilavaultmember.com">Contact</a>
+    </div>
+    <p>Must be 21 or older. Please enjoy responsibly. Nothing on this site is an offer to sell or a solicitation to buy any security; see our <a href="/terms">Terms of Use</a>.</p>
   </div>
 </footer>
 
@@ -548,8 +557,18 @@ const ic={title:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"
 const prot=[['title','Title','Bill of sale for each numbered barrel. The investor owns the liquid inside the barrel.'],['custody','Custody','CRT-registered warehouse, with aging records from the fill date.'],['ins','Insurance','Covers fire, natural disasters, theft and other risks. Your investment is protected from day one.'],['rep','Reporting','Gauging and photos every quarter. Lab analysis before any sale.'],['exit','Exit support','B2B bulk placement, brand brokering, and CRT assaying and title transfer.'],['seg','Segregation','Investor barrels held apart from distillery inventory.']];
 $('#prot').innerHTML=prot.map(p=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${ic[p[0]]}</svg><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join('');
 
-const rows=[['Lot 07 · barrels 121–140','Añejo · month 14','Filled Oct 2025','<span class="tag">20 barrels</span>'],['Wire received','Receipt uploaded','Oct 3, 2025','<span class="tag ok">$80,000</span>'],['Bill of sale','20 numbered barrels','Oct 6, 2025','<span class="tag">PDF</span>'],['Quarterly report','Gauging and photos','Oct 1, 2026','<span class="tag">New</span>']];
-$('#rows').innerHTML=rows.map(r=>`<div class="row"><div>${r[0]}<small>${r[1]}</small></div><div class="mid"><small>${r[2]}</small></div>${r[3]}</div>`).join('');
+const rows=[['Lot 07 · barrels 121–140','Añejo · month 14','Filled Oct 2025','<span class="tag">20 barrels</span>','The exact barrels you own'],['Wire received','Receipt uploaded','Oct 3, 2025','<span class="tag ok">$80,000</span>','Every payment, with its receipt'],['Bill of sale','20 numbered barrels','Oct 6, 2025','<span class="tag">PDF</span>','Your proof of ownership'],['Quarterly report','Gauging and photos','Oct 1, 2026','<span class="tag">New</span>','Updates and photos every quarter']];
+const notes={
+ k:['Your totals','Barrels, money paid in and projected value.'],
+ b:['Your barrels','Each barrel’s lot, fill date and stage.'],
+ p:['Payments','Each wire or ACH, with its receipt.'],
+ s:['Bill of sale','Proof that you own each barrel.'],
+ q:['Quarterly reports','Gauging and photos every quarter.']};
+const ARROWS='<i class="lead" aria-hidden="true"></i><svg class="up" viewBox="0 0 12 18" aria-hidden="true"><path d="M6 17V2"/><path d="M1.5 6.5L6 2l4.5 4.5"/></svg>';
+const note=k=>`${ARROWS}<div><b>${notes[k][0]}</b><span>${notes[k][1]}</span></div>`;
+const rowNote=['b','p','s','q'];
+$('#rows').innerHTML=rows.map((r,i)=>`<div class="row"><div>${r[0]}<small>${r[1]}</small></div><div class="mid"><small>${r[2]}</small></div>${r[3]}<div class="note">${note(rowNote[i])}</div></div>`).join('');
+$('#note-k').innerHTML=note('k');
 
 const faqs=[
 ['What is the minimum investment?','One 20-barrel lot: $80,000 all-in, or $4,000 per 200 L barrel ($20/L). This batch has 30 lots.'],
@@ -591,21 +610,6 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
 });
 dCalc.addEventListener('click',e=>{if(e.target===dCalc)dCalc.close()});
-
-const cf=$('#cform'),cm=$('#cmsg');
-cf.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const d=Object.fromEntries(new FormData(cf));
-  if(!d.name.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())||!d.message.trim()){cm.className='msg full err';cm.textContent='Please add your name, a valid email and a message.';return}
-  const b=cf.querySelector('button');b.disabled=true;b.textContent='Sending…';cm.textContent='';
-  try{
-    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok)throw new Error(j.error||'');
-    cf.reset();cm.className='msg full ok';cm.textContent='Thank you. Your message is on its way, and we\'ll be in touch soon.';
-  }catch(err){cm.className='msg full err';cm.textContent=err.message||'Something went wrong. Please email info@tequilavaultmember.com.'}
-  b.disabled=false;b.textContent='Send message';
-});
 
 const nav=$('#nav');
 const onScroll=()=>nav.classList.toggle('solid',window.scrollY>40);

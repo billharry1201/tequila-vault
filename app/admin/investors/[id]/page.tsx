@@ -60,7 +60,7 @@ export default async function Investor({ params }: { params: Promise<{ id: strin
           <div className="row"><h2>Barrels</h2></div>
           <div className="scroll">
             {holdings?.length ? (
-              <table><thead><tr><th>Lot</th><th>Barrel numbers</th><th className="num">Barrels</th><th>Filled</th><th>Stage</th><th></th></tr></thead>
+              <table className="tight"><thead><tr><th>Lot</th><th>Barrel numbers</th><th className="num">Barrels</th><th>Filled</th><th>Stage</th><th></th></tr></thead>
                 <tbody>{holdings.map(h => { const s = stage(h.fill_date); return (
                   <tr key={h.id}><td>{h.lot_label}</td><td>{h.barrel_numbers || '—'}</td><td className="num">{h.barrels}</td><td>{day(h.fill_date)}</td><td>{h.fill_date ? `${s.name} · mo ${s.months}` : '—'}</td>
                     <td className="num"><Del table="holdings" id={h.id} investor={p.id} /></td></tr>) })}</tbody></table>
