@@ -1,6 +1,7 @@
 'use server'
 import { revalidatePath } from 'next/cache'
 import { requireAdmin } from '@/lib/auth'
+import { sendEmail, templates } from '@/lib/email'
 
 const str = (f: FormData, k: string) => { const v = String(f.get(k) ?? '').trim(); return v || null }
 const num = (f: FormData, k: string) => { const v = str(f, k); return v == null ? null : Number(v.replace(/[$,]/g, '')) }
@@ -11,8 +12,15 @@ export async function setStatus(f: FormData) {
   const id = str(f, 'id')!, status = str(f, 'status')!
   if (!['pending', 'approved', 'revoked'].includes(status)) throw new Error('Bad status')
   if (id === user.id && status !== 'approved') throw new Error('You cannot revoke your own access.')
+  const { data: before } = await sb.from('profiles').select('email,full_name,status').eq('id', id).single()
   const { error } = await sb.from('profiles').update({ status, status_changed_at: new Date().toISOString() }).eq('id', id)
   if (error) throw new Error(error.message)
+  // Tell the investor: approved, denied (was pending) or access paused (was approved).
+  if (before?.email && before.status !== status) {
+    const t = status === 'approved' ? templates.approved
+      : status === 'revoked' ? (before.status === 'pending' ? templates.denied : templates.revoked) : null
+    if (t) await sendEmail(before.email, t(before.full_name))
+  }
   done(id)
 }
 

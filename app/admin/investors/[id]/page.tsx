@@ -47,7 +47,7 @@ export default async function Investor({ params }: { params: Promise<{ id: strin
           <span className={`tag ${p.status}`}>{p.status}</span>
           {!self && <form action={setStatus} className="inline"><input type="hidden" name="id" value={p.id} />
             {p.status !== 'approved' && <button name="status" value="approved" className="btn gold sm">Approve</button>}{' '}
-            {p.status !== 'revoked' && <button name="status" value="revoked" className="btn danger sm">Revoke access</button>}
+            {p.status !== 'revoked' && <button name="status" value="revoked" className="btn danger sm">{p.status === 'pending' ? 'Deny' : 'Revoke access'}</button>}
           </form>}
           {!self && <form action={setRole} className="inline"><input type="hidden" name="id" value={p.id} />
             <button name="role" value={p.role === 'admin' ? 'investor' : 'admin'} className="btn line sm">{p.role === 'admin' ? 'Remove admin' : 'Make admin'}</button>

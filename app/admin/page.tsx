@@ -69,6 +69,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
                       {p.status === 'approved'
                         ? <button name="status" value="revoked" className="btn line sm">Revoke</button>
                         : <button name="status" value="approved" className="btn gold sm">Approve</button>}
+                      {p.status === 'pending' && <>{' '}<button name="status" value="revoked" className="btn line sm">Deny</button></>}
                     </form>
                   )}
                 </td>

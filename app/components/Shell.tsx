@@ -2,7 +2,7 @@ import { Logo } from './Logo'
 import { Footer } from './Footer'
 import type { Profile } from '@/lib/auth'
 
-export function Shell({ profile, active, children }: { profile: Profile; active: 'portal' | 'admin' | 'messages' | 'settings'; children: React.ReactNode }) {
+export function Shell({ profile, active, children }: { profile: Profile; active: 'portal' | 'admin' | 'messages' | 'settings' | 'account'; children: React.ReactNode }) {
   const isAdmin = profile.role === 'admin' && profile.status === 'approved'
   const cur = (k: string) => (active === k ? { 'aria-current': 'page' as const } : {})
   const links = (
@@ -11,6 +11,7 @@ export function Shell({ profile, active, children }: { profile: Profile; active:
       {isAdmin && <a href="/admin" {...cur('admin')}>Investors</a>}
       {isAdmin && <a href="/admin/messages" {...cur('messages')}>Messages</a>}
       {isAdmin && <a href="/admin/settings" {...cur('settings')}>Settings</a>}
+      <a href="/account" {...cur('account')}>Account</a>
       <form action="/auth/signout" method="post" className="inline">
         <button className="btn line sm">Sign out</button>
       </form>

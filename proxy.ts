@@ -21,7 +21,7 @@ export async function proxy(request: NextRequest) {
   )
   const { data: { user } } = await sb.auth.getUser()
   const p = request.nextUrl.pathname
-  if (!user && (p.startsWith('/portal') || p.startsWith('/admin'))) {
+  if (!user && (p.startsWith('/portal') || p.startsWith('/admin') || p.startsWith('/account'))) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     return NextResponse.redirect(url)
@@ -30,5 +30,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/portal/:path*', '/admin/:path*', '/login', '/signup', '/auth/:path*'],
+  matcher: ['/portal/:path*', '/admin/:path*', '/account/:path*', '/login', '/signup', '/auth/:path*'],
 }
