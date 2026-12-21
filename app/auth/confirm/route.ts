@@ -1,11 +1,13 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import type { EmailOtpType } from '@supabase/supabase-js'
 import { supabaseServer } from '@/lib/supabase/server'
+import { siteOrigin } from '@/lib/origin'
 import { sendEmail, templates, adminTemplates, adminNotifyEmails } from '@/lib/email'
 
 // Landing point for links in Supabase emails: sign-up confirmation, password reset and email change.
 export async function GET(req: NextRequest) {
   const url = new URL(req.url)
+  const origin = siteOrigin(req)
   const sb = await supabaseServer()
   const code = url.searchParams.get('code')
   const token_hash = url.searchParams.get('token_hash')
@@ -16,7 +18,7 @@ export async function GET(req: NextRequest) {
   let ok = false
   if (code) ok = !(await sb.auth.exchangeCodeForSession(code)).error
   else if (token_hash && type) ok = !(await sb.auth.verifyOtp({ token_hash, type })).error
-  if (!ok) return NextResponse.redirect(new URL('/login?link=expired', url.origin))
+  if (!ok) return NextResponse.redirect(new URL('/login?link=expired', origin))
 
   // A newly confirmed sign-up: let them know their request is in.
   if (type === 'email' || type === 'signup') {
@@ -29,5 +31,5 @@ export async function GET(req: NextRequest) {
       }
     }
   }
-  return NextResponse.redirect(new URL(next, url.origin))
+  return NextResponse.redirect(new URL(next, origin))
 }

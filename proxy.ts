@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { siteOrigin } from './lib/origin'
 
 // Keeps the Supabase session cookie fresh and sends signed-out visitors
 // of the portal and admin panel to the login page.
@@ -22,9 +23,7 @@ export async function proxy(request: NextRequest) {
   const { data: { user } } = await sb.auth.getUser()
   const p = request.nextUrl.pathname
   if (!user && (p.startsWith('/portal') || p.startsWith('/admin') || p.startsWith('/account'))) {
-    const url = request.nextUrl.clone()
-    url.pathname = '/login'
-    return NextResponse.redirect(url)
+    return NextResponse.redirect(new URL('/login', siteOrigin(request)))
   }
   return response
 }
