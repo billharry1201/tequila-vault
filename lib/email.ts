@@ -60,14 +60,28 @@ export const templates = {
   }),
 }
 
-export async function sendEmail(to: string, msg: { subject: string; html: string }) {
+/** Where new-request alerts go: ADMIN_NOTIFY_EMAIL on Render (comma-separated for several), else the contact address. */
+export const adminNotifyEmails = () => (process.env.ADMIN_NOTIFY_EMAIL || CONTACT).split(',').map(s => s.trim()).filter(Boolean)
+
+export const adminTemplates = {
+  newRequest: (p: { id: string; name?: string | null; email: string; phone?: string | null }) => ({
+    subject: `New access request: ${(p.name || p.email).trim()}`,
+    html: layout('New access request', [
+      'Someone just confirmed their email and is waiting for approval.',
+      `<b>Name:</b> ${esc(p.name || '—')}<br><b>Email:</b> ${esc(p.email)}<br><b>Phone:</b> ${esc(p.phone || '—')}`,
+      'They were told we will get back to them within 48 hours.',
+    ], { label: 'Review in the admin panel', href: `${SITE}/admin/investors/${p.id}` }),
+  }),
+}
+
+export async function sendEmail(to: string | string[], msg: { subject: string; html: string }) {
   const key = process.env.RESEND_API_KEY
   if (!key) { console.warn(`[email] RESEND_API_KEY not set; skipped "${msg.subject}" to ${to}`); return false }
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [to], reply_to: CONTACT, subject: msg.subject, html: msg.html }),
+      body: JSON.stringify({ from: FROM, to: Array.isArray(to) ? to : [to], reply_to: CONTACT, subject: msg.subject, html: msg.html }),
     })
     if (!r.ok) console.error(`[email] Resend ${r.status}: ${await r.text()}`)
     return r.ok

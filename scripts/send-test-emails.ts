@@ -1,6 +1,6 @@
 // Sends one test copy of every Tequila Vault email to an address.
 // Run on the Render service (it has RESEND_API_KEY):  node scripts/send-test-emails.ts you@example.com
-import { sendEmail, templates } from '../lib/email.ts'
+import { sendEmail, templates, adminTemplates } from '../lib/email.ts'
 import { supabaseTemplates } from './email-templates.ts'
 
 const to = process.argv[2]
@@ -17,6 +17,7 @@ const all = [
   ['Approved', templates.approved('Scott').subject, templates.approved('Scott').html],
   ['Denied', templates.denied('Scott').subject, templates.denied('Scott').html],
   ['Access paused', templates.revoked('Scott').subject, templates.revoked('Scott').html],
+  ['Admin: new request', adminTemplates.newRequest({ id: 'test', name: 'Jane Sample', email: 'jane@example.com', phone: '555-0100' }).subject, adminTemplates.newRequest({ id: 'test', name: 'Jane Sample', email: 'jane@example.com', phone: '555-0100' }).html],
 ] as const
 
 let n = 0

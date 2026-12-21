@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import type { EmailOtpType } from '@supabase/supabase-js'
 import { supabaseServer } from '@/lib/supabase/server'
-import { sendEmail, templates } from '@/lib/email'
+import { sendEmail, templates, adminTemplates, adminNotifyEmails } from '@/lib/email'
 
 // Landing point for links in Supabase emails: sign-up confirmation, password reset and email change.
 export async function GET(req: NextRequest) {
@@ -22,8 +22,11 @@ export async function GET(req: NextRequest) {
   if (type === 'email' || type === 'signup') {
     const { data: { user } } = await sb.auth.getUser()
     if (user?.email) {
-      const { data: p } = await sb.from('profiles').select('full_name,status').eq('id', user.id).single()
-      if (p?.status === 'pending') await sendEmail(user.email, templates.received(p.full_name))
+      const { data: p } = await sb.from('profiles').select('full_name,phone,status').eq('id', user.id).single()
+      if (p?.status === 'pending') {
+        await sendEmail(user.email, templates.received(p.full_name))
+        await sendEmail(adminNotifyEmails(), adminTemplates.newRequest({ id: user.id, name: p.full_name, email: user.email, phone: p.phone }))
+      }
     }
   }
   return NextResponse.redirect(new URL(next, url.origin))
